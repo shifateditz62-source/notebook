@@ -1,4 +1,4 @@
-name: Build APK (Android 15 • release)
+name: Build APK (Android 15 • debug)
 
 on:
   push:
@@ -31,11 +31,11 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build Release APK
-        run: gradle assembleRelease --no-daemon
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: notebook-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: notebook-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
